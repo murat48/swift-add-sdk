@@ -5,7 +5,7 @@ import { Ad402Provider, useAd402Config } from '../Ad402Provider';
 
 const ValidConfig = {
   websiteId: 'test-site',
-  walletAddress: '0x742d35Cc6634C0532925a3b8D4C9db96C4b4d8b6',
+  walletAddress: 'GBVZQRLAIHEZKREIZPNVEKEWJTAQVFVJBSXZJV3BRVVHLKLQQ3XL4NEL',
 };
 
 const ReadConfig = () => {
@@ -43,13 +43,13 @@ describe('Ad402Provider', () => {
     expect(screen.queryByText('hidden')).not.toBeInTheDocument();
   });
 
-  it('shows error when walletAddress is not a valid Ethereum address', () => {
+  it('shows error when walletAddress is not a valid Stellar address', () => {
     render(
       <Ad402Provider config={{ websiteId: ValidConfig.websiteId, walletAddress: 'not-an-address' }}>
         <div>hidden</div>
       </Ad402Provider>
     );
-    expect(screen.getByText(/valid Ethereum address/i)).toBeInTheDocument();
+    expect(screen.getByText(/valid Stellar address/i)).toBeInTheDocument();
     expect(screen.queryByText('hidden')).not.toBeInTheDocument();
   });
 

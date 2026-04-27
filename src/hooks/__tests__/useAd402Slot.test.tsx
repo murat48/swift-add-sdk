@@ -12,7 +12,7 @@ jest.mock('../../utils', () => ({
 
 const mockConfig = {
   websiteId: 'test-site',
-  walletAddress: '0x742d35Cc6634C0532925a3b8D4C9db96C4b4d8b6',
+  walletAddress: 'GBVZQRLAIHEZKREIZPNVEKEWJTAQVFVJBSXZJV3BRVVHLKLQQ3XL4NEL',
   apiBaseUrl: 'https://test.ad402.io',
 };
 

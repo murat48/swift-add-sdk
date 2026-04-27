@@ -13,7 +13,7 @@ jest.mock('../../utils', () => ({
 
 const mockConfig = {
     websiteId: 'test-site-id',
-    walletAddress: '0x742d35Cc6634C0532925a3b8D4C9db96C4b4d8b6',
+    walletAddress: 'GBVZQRLAIHEZKREIZPNVEKEWJTAQVFVJBSXZJV3BRVVHLKLQQ3XL4NEL',
     apiBaseUrl: 'https://test-api.ad402.io',
     theme: {
         primaryColor: '#000000',
@@ -59,7 +59,7 @@ describe('Ad402Slot Error Handling', () => {
             } as any)
         );
 
-        render(<TestWrapper><Ad402Slot slotId="slot-1" /></TestWrapper>);
+        render(<TestWrapper><Ad402Slot slotId="slot-1" size="banner" price="0.10" /></TestWrapper>);
 
         expect(screen.getByText('Loading...')).toBeInTheDocument();
     });
@@ -77,7 +77,7 @@ describe('Ad402Slot Error Handling', () => {
         );
 
         await act(async () => {
-            render(<TestWrapper><Ad402Slot slotId="slot-1" /></TestWrapper>);
+            render(<TestWrapper><Ad402Slot slotId="slot-1" size="banner" price="0.10" /></TestWrapper>);
         });
 
         expect(screen.getByText('Please check your internet connection.')).toBeInTheDocument();
@@ -95,7 +95,7 @@ describe('Ad402Slot Error Handling', () => {
         );
 
         await act(async () => {
-            render(<TestWrapper><Ad402Slot slotId="slot-1" /></TestWrapper>);
+            render(<TestWrapper><Ad402Slot slotId="slot-1" size="banner" price="0.10" /></TestWrapper>);
         });
 
         expect(screen.getByText("We're having trouble loading this ad.")).toBeInTheDocument();
@@ -116,7 +116,7 @@ describe('Ad402Slot Error Handling', () => {
         );
 
         await act(async () => {
-            render(<TestWrapper><Ad402Slot slotId="slot-1" /></TestWrapper>);
+            render(<TestWrapper><Ad402Slot slotId="slot-1" size="banner" price="0.10" /></TestWrapper>);
         });
 
         const retryButton = screen.getByRole('button', { name: /Retry/i });

@@ -45,3 +45,13 @@ export {
 
 // Default export
 export { Ad402Provider as default } from './components/Ad402Provider';
+
+// Vanilla JS SDK (framework-agnostic)
+export {
+  init as vanillaInit,
+  renderSlot as vanillaRenderSlot,
+  destroySlot as vanillaDestroySlot,
+  destroy as vanillaDestroy,
+  purchase as vanillaPurchase,
+} from './vanilla';
+export type { VanillaConfig, SlotOptions, AdPayload } from './vanilla';

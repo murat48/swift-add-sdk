@@ -49,7 +49,7 @@ export const validateConfig = (config: Ad402Config): Ad402Error[] => {
     errors.push({
       type: 'UNKNOWN_ERROR',
       code: 'INVALID_WALLET_ADDRESS',
-      message: 'walletAddress must be a valid Ethereum address (0x...)'
+      message: 'walletAddress must be a valid Stellar address (G...)'
     });
   }
 
@@ -92,10 +92,10 @@ export const isValidColor = (color: string): boolean => {
 };
 
 /**
- * Check if a wallet address is valid (Ethereum format)
+ * Check if a wallet address is valid (Stellar format)
  */
 export const isValidWalletAddress = (address: string): boolean => {
-  return /^0x[a-fA-F0-9]{40}$/.test(address);
+  return /^G[A-Z2-7]{55}$/.test(address);
 };
 
 /**

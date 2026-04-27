@@ -17,6 +17,7 @@ export const Ad402Provider: React.FC<{
   useEffect(() => {
     if (!config.websiteId) {
       setError({
+        type: 'UNKNOWN_ERROR',
         code: 'MISSING_WEBSITE_ID',
         message: 'websiteId is required in Ad402Config'
       });
@@ -25,17 +26,19 @@ export const Ad402Provider: React.FC<{
 
     if (!config.walletAddress) {
       setError({
+        type: 'UNKNOWN_ERROR',
         code: 'MISSING_WALLET_ADDRESS',
         message: 'walletAddress is required in Ad402Config'
       });
       return;
     }
 
-    // Basic wallet address validation (Ethereum address format)
-    if (!/^0x[a-fA-F0-9]{40}$/.test(config.walletAddress)) {
+    // Basic wallet address validation (Stellar address format)
+    if (!/^G[A-Z2-7]{55}$/.test(config.walletAddress)) {
       setError({
+        type: 'UNKNOWN_ERROR',
         code: 'INVALID_WALLET_ADDRESS',
-        message: 'walletAddress must be a valid Ethereum address (0x...)'
+        message: 'walletAddress must be a valid Stellar address (G...)'
       });
       return;
     }
