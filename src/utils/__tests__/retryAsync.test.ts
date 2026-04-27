@@ -26,13 +26,11 @@ describe('retryAsync', () => {
 
         const promise = retryAsync(fn, { retries: 3, delay: 100 });
 
-        // First attempt fails, waits 100ms
-        await Promise.resolve();
-        jest.advanceTimersByTime(100);
+        // First attempt fails, waits 100ms (factor: 2, so next is 200ms)
+        await jest.advanceTimersByTimeAsync(100);
 
         // Second attempt fails, waits 200ms
-        await Promise.resolve();
-        jest.advanceTimersByTime(200);
+        await jest.advanceTimersByTimeAsync(200);
 
         const result = await promise;
         expect(result).toBe('success');
@@ -44,17 +42,16 @@ describe('retryAsync', () => {
         const fn = jest.fn().mockRejectedValue(error);
 
         const promise = retryAsync(fn, { retries: 2, delay: 100 });
+        // Attach rejection handler immediately to avoid unhandled rejection warning
+        const assertion = expect(promise).rejects.toThrow('fail');
 
         // Attempt 1 fails, waits 100ms
-        await Promise.resolve();
-        jest.advanceTimersByTime(100);
+        await jest.advanceTimersByTimeAsync(100);
 
         // Attempt 2 fails, waits 200ms
-        await Promise.resolve();
-        jest.advanceTimersByTime(200);
+        await jest.advanceTimersByTimeAsync(200);
 
-        // Attempt 3 fails, throws
-        await expect(promise).rejects.toThrow('fail');
+        await assertion;
         expect(fn).toHaveBeenCalledTimes(3);
     });
 

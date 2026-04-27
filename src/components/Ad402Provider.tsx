@@ -47,20 +47,21 @@ export const Ad402Provider: React.FC<{
   // Default configuration values
   const defaultConfig: Ad402Config = {
     apiBaseUrl: 'https://ad402.io',
+    payment: {
+      networks: ['polygon'],
+      defaultNetwork: 'polygon',
+      recipientAddress: config.walletAddress
+    },
+    ...config,
     theme: {
       primaryColor: '#000000',
       backgroundColor: '#ffffff',
       textColor: '#000000',
       borderColor: '#e5e5e5',
       fontFamily: 'JetBrains Mono, monospace',
-      borderRadius: 0
-    },
-    payment: {
-      networks: ['polygon'],
-      defaultNetwork: 'polygon',
-      recipientAddress: config.walletAddress // Use the provided wallet address
-    },
-    ...config
+      borderRadius: 0,
+      ...config.theme
+    }
   };
 
   const contextValue: Ad402ContextType = {

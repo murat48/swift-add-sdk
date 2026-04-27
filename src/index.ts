@@ -3,6 +3,9 @@ export { Ad402Provider, useAd402Context, useAd402Config, useAd402Api } from './c
 export { Ad402Slot } from './components/Ad402Slot';
 export { Ad402ErrorBoundary } from './components/Ad402ErrorBoundary';
 
+// Hook exports
+export { useAd402Slot } from './hooks/useAd402Slot';
+
 // Type exports
 export type {
   Ad402Config,

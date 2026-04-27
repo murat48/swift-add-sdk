@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Ad402SlotProps, AdData, QueueInfo, Ad402Error } from '../types';
 import { useAd402Context } from './Ad402Provider';
-import { retryAsync } from '../utils';
+import { retryAsync, trackAdEvent } from '../utils';
 
 // Default slot dimensions
 const SLOT_DIMENSIONS = {
@@ -397,8 +397,7 @@ export const Ad402Slot: React.FC<Ad402SlotProps> = ({
               cursor: 'pointer'
             }}
             onClick={() => {
-              // Track ad click if needed
-              console.log(`Ad clicked: ${slotId}`);
+              trackAdEvent('click', slotId, config.websiteId);
             }}
             onError={() => {
               // If image fails to load, fall back to empty slot
